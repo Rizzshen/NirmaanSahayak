@@ -26,6 +26,9 @@ pnpm-debug.log*
 # Vite
 .vite/
 
+# TanStack Router
+.tanstack/
+
 # IDEs
 .idea/
 .vscode/*
