@@ -42,3 +42,7 @@ Thumbs.db
 # Temporary files
 tmp/
 temp/
+# Local agent skills
+.agents/
+.claude/
+skills-lock.json

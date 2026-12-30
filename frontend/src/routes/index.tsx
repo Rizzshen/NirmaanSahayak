@@ -5,5 +5,5 @@ export const Route = createFileRoute('/')({
 })
 
 function HomePage() {
-  return <h1>Nirmaan Sahayak</h1>
+  return <h1 className="text-2xl font-semibold">Nirmaan Sahayak</h1>
 }
