@@ -4,14 +4,19 @@ import request from 'supertest';
 import { App } from 'supertest/types.js';
 import { AppModule } from './../src/app.module.js';
 import { configureApp } from './../src/configure-app.js';
+import { DB } from './../src/db/db.module.js';
 
 describe('AppController (e2e)', () => {
   let app: INestApplication<App>;
+  const db = { execute: vi.fn() };
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
       imports: [AppModule],
-    }).compile();
+    })
+      .overrideProvider(DB)
+      .useValue(db)
+      .compile();
 
     app = moduleFixture.createNestApplication();
     configureApp(app);
@@ -33,6 +38,19 @@ describe('AppController (e2e)', () => {
       .expect(/cdn\.jsdelivr\.net.*swagger-ui-bundle\.js/);
     const doc = await request(server).get('/openapi.json').expect(200);
     expect(doc.body.paths).toHaveProperty('/api');
+  });
+
+  it('/api/health (GET) reports a reachable database', () => {
+    db.execute.mockResolvedValueOnce({ rows: [] });
+    return request(app.getHttpServer()).get('/api/health').expect(200);
+  });
+
+  it('/api/health (GET) returns 503 without leaking the cause', async () => {
+    db.execute.mockRejectedValueOnce(new Error('secret-host refused'));
+    const res = await request(app.getHttpServer())
+      .get('/api/health')
+      .expect(503);
+    expect(res.text).not.toContain('secret-host');
   });
 
   afterEach(async () => {

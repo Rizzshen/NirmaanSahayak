@@ -15,6 +15,7 @@ Needs Node.js 24, PostgreSQL and `make`.
 
 1. Run `make setup`. It installs dependencies and creates `backend/.env`.
 2. Set `DATABASE_URL` in `backend/.env`. The API won't start without it.
+   Migrations use `DATABASE_URL_DIRECT`.
 3. Run `make api` and `make web` in separate terminals.
 
 The API runs at http://localhost:3000/api. The Vite dev server forwards `/api` to it.
