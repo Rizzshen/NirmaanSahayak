@@ -11,4 +11,5 @@ async function bootstrap() {
   configureApp(app);
   await app.listen(process.env.PORT ?? 3000);
 }
-await bootstrap();
+// No top-level await: Vercel replaces listen() and never resolves it, so awaiting here hangs every request.
+void bootstrap();
