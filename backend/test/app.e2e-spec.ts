@@ -25,10 +25,12 @@ describe('AppController (e2e)', () => {
       .expect('Hello World!');
   });
 
-  it('/ (GET) serves the API docs with their assets', async () => {
+  it('/ (GET) serves the API docs', async () => {
     const server = app.getHttpServer();
-    await request(server).get('/').expect(200).expect(/swagger-ui/);
-    await request(server).get('/swagger-ui-bundle.js').expect(200);
+    await request(server)
+      .get('/')
+      .expect(200)
+      .expect(/cdn\.jsdelivr\.net.*swagger-ui-bundle\.js/);
     const doc = await request(server).get('/openapi.json').expect(200);
     expect(doc.body.paths).toHaveProperty('/api');
   });
