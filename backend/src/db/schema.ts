@@ -1,7 +1,6 @@
 import { sql } from 'drizzle-orm';
 import {
   index,
-  pgEnum,
   pgTable,
   text,
   timestamp,
@@ -9,8 +8,7 @@ import {
   uuid,
 } from 'drizzle-orm/pg-core';
 
-export const userRole = pgEnum('user_role', ['engineer', 'homeowner']);
-
+// Engineers only: homeowners open a private link and have no account.
 export const users = pgTable(
   'users',
   {
@@ -19,7 +17,6 @@ export const users = pgTable(
     email: text().notNull(),
     // Only ever a hash. Never select this column into an API response.
     passwordHash: text('password_hash').notNull(),
-    role: userRole().notNull(),
     createdAt: timestamp('created_at', { withTimezone: true })
       .notNull()
       .defaultNow(),
