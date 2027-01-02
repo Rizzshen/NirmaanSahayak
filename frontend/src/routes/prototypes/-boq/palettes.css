@@ -1,0 +1,53 @@
+/* Each palette replaces the tokens from globals.css inside one variant. Values are light, then dark. */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+.palette-ledger {
+  --color-page: light-dark(#ffffff, #111113);
+  --color-surface: light-dark(#ffffff, #111113);
+  --color-raised: light-dark(#ffffff, #222225);
+  --color-sunken: light-dark(#f4f4f5, #1d1d20);
+  --color-ink: light-dark(#161618, #f3f3f4);
+  --color-muted: light-dark(#5f5f66, #a3a3ab);
+  --color-line: light-dark(#e4e4e7, #2c2c30);
+  --color-control: light-dark(#85858d, #74747c);
+}
+
+.palette-docked {
+  --color-page: light-dark(#e9edf1, #0d1116);
+  --color-surface: light-dark(#f8fafb, #151b22);
+  --color-raised: light-dark(#ffffff, #212932);
+  --color-sunken: light-dark(#e6ebf0, #202831);
+  --color-ink: light-dark(#12181f, #eef2f5);
+  --color-muted: light-dark(#505c69, #9babb9);
+  --color-line: light-dark(#d5dce3, #2a343f);
+  --color-control: light-dark(#76838f, #6c7a88);
+}
+
+.palette-anchored {
+  --color-page: light-dark(#f5eaec, #14080c);
+  --color-surface: light-dark(#fffafa, #220f16);
+  --color-raised: light-dark(#ffffff, #371a24);
+  --color-sunken: light-dark(#f6e6e9, #30161f);
+  --color-ink: light-dark(#210c13, #fbeef1);
+  --color-muted: light-dark(#73505a, #c9a3ae);
+  --color-line: light-dark(#ecd6db, #43202c);
+  --color-control: light-dark(#9a7580, #93626f);
+}
+
+/* Solid burgundy in both modes, with its own readable text and borders. */
+.on-burgundy {
+  --color-surface: light-dark(#7d0629, #6b0825);
+  --color-sunken: light-dark(#93163b, #821436);
+  --color-ink: #fff4f6;
+  --color-muted: #f0c3cd;
+  --color-line: light-dark(#a03552, #8d2a47);
+  --color-control: #d797a7;
+  --color-brand-text: #ffd5de;
+  --color-danger: #ffc2b5;
+}

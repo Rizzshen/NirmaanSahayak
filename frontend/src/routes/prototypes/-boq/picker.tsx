@@ -3,10 +3,12 @@ import { useEffect, useLayoutEffect, useRef } from 'react'
 import './picker.css'
 
 export function Picker({
-  names, current, onSelect, onReplay,
+  names, current, position, onSelect, onReplay,
 }: {
   names: string[]
   current: number
+  /** 'top' when the variant itself uses the bottom of the window. */
+  position?: 'top'
   onSelect: (index: number) => void
   onReplay: () => void
 }) {
@@ -46,7 +48,7 @@ export function Picker({
   })
 
   return (
-    <nav ref={picker} className="proto-picker" aria-label="Prototype variants">
+    <nav ref={picker} className="proto-picker" data-position={position} aria-label="Prototype variants">
       <span ref={highlight} className="proto-picker-highlight" aria-hidden="true" />
       {names.map((name, i) => (
         <button

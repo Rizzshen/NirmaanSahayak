@@ -10,11 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PrototypesAppRouteImport } from './routes/prototypes/app'
 import { Route as PrototypesBoqRouteImport } from './routes/prototypes/boq'
+import { Route as PrototypesHomeRouteImport } from './routes/prototypes/home'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrototypesAppRoute = PrototypesAppRouteImport.update({
+  id: '/prototypes/app',
+  path: '/prototypes/app',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrototypesBoqRoute = PrototypesBoqRouteImport.update({
@@ -22,31 +29,49 @@ const PrototypesBoqRoute = PrototypesBoqRouteImport.update({
   path: '/prototypes/boq',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrototypesHomeRoute = PrototypesHomeRouteImport.update({
+  id: '/prototypes/home',
+  path: '/prototypes/home',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/prototypes/app': typeof PrototypesAppRoute
   '/prototypes/boq': typeof PrototypesBoqRoute
+  '/prototypes/home': typeof PrototypesHomeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/prototypes/app': typeof PrototypesAppRoute
   '/prototypes/boq': typeof PrototypesBoqRoute
+  '/prototypes/home': typeof PrototypesHomeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/prototypes/app': typeof PrototypesAppRoute
   '/prototypes/boq': typeof PrototypesBoqRoute
+  '/prototypes/home': typeof PrototypesHomeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/prototypes/boq'
+  fullPaths: '/' | '/prototypes/app' | '/prototypes/boq' | '/prototypes/home'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/prototypes/boq'
-  id: '__root__' | '/' | '/prototypes/boq'
+  to: '/' | '/prototypes/app' | '/prototypes/boq' | '/prototypes/home'
+  id:
+    | '__root__'
+    | '/'
+    | '/prototypes/app'
+    | '/prototypes/boq'
+    | '/prototypes/home'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  PrototypesAppRoute: typeof PrototypesAppRoute
   PrototypesBoqRoute: typeof PrototypesBoqRoute
+  PrototypesHomeRoute: typeof PrototypesHomeRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -58,6 +83,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/prototypes/app': {
+      id: '/prototypes/app'
+      path: '/prototypes/app'
+      fullPath: '/prototypes/app'
+      preLoaderRoute: typeof PrototypesAppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/prototypes/boq': {
       id: '/prototypes/boq'
       path: '/prototypes/boq'
@@ -65,12 +97,21 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrototypesBoqRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/prototypes/home': {
+      id: '/prototypes/home'
+      path: '/prototypes/home'
+      fullPath: '/prototypes/home'
+      preLoaderRoute: typeof PrototypesHomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  PrototypesAppRoute: PrototypesAppRoute,
   PrototypesBoqRoute: PrototypesBoqRoute,
+  PrototypesHomeRoute: PrototypesHomeRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -10,14 +10,14 @@
   --text-title--line-height: 1.25;
   --text-title--letter-spacing: -0.02em;
 
-  --color-page: light-dark(#f7f5f5, #100c0e);
-  --color-surface: light-dark(#ffffff, #191315);
-  --color-raised: light-dark(#ffffff, #231b1e);
-  --color-sunken: light-dark(#efebec, #0b0809);
-  --color-ink: light-dark(#1a1215, #f4eef0);
-  --color-muted: light-dark(#665b5f, #ac9fa3);
-  --color-line: light-dark(#e4dee0, #30262a);
-  --color-control: light-dark(#8e8185, #7c6d72);
+  --color-page: light-dark(#ffffff, #111113);
+  --color-surface: light-dark(#ffffff, #111113);
+  --color-raised: light-dark(#ffffff, #222225);
+  --color-sunken: light-dark(#f4f4f5, #1d1d20);
+  --color-ink: light-dark(#161618, #f3f3f4);
+  --color-muted: light-dark(#5f5f66, #a3a3ab);
+  --color-line: light-dark(#e4e4e7, #2c2c30);
+  --color-control: light-dark(#85858d, #74747c);
   --color-brand: light-dark(#93032e, #a80f3b);
   --color-brand-hover: light-dark(#730224, #be1b4a);
   --color-brand-text: light-dark(#93032e, #f2849f);
