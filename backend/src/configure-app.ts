@@ -1,3 +1,4 @@
+import { StandardSchemaValidationPipe } from '@nestjs/common';
 import type { INestApplication } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 
@@ -6,6 +7,7 @@ const SWAGGER_CDN = 'https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.36.0';
 // Shared by main.ts and the e2e tests so both run the same app.
 export function configureApp(app: INestApplication) {
   app.setGlobalPrefix('api');
+  app.useGlobalPipes(new StandardSchemaValidationPipe());
 
   const config = new DocumentBuilder()
     .setTitle('Nirmaan Sahayak API')

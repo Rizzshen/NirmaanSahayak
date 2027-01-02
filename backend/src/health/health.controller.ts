@@ -6,9 +6,11 @@ import {
   ServiceUnavailableException,
 } from '@nestjs/common';
 import { sql } from 'drizzle-orm';
+import { Public } from '../auth/auth.guard.js';
 import { DB } from '../db/db.module.js';
 import type { Db } from '../db/db.module.js';
 
+@Public()
 @Controller('health')
 export class HealthController {
   private readonly logger = new Logger(HealthController.name);

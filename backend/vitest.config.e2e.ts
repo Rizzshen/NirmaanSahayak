@@ -5,6 +5,7 @@ export default defineConfig({
   test: {
     globals: true,
     root: './',
+    env: { JWT_SECRET: 'test-only-secret-that-is-long-enough' },
     include: ['**/*.e2e-spec.ts'],
   },
 });
